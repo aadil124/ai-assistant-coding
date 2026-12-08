@@ -5,11 +5,9 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
-import Stack from '@mui/material/Stack';
-import IconButton from '@mui/material/IconButton';
 import Button from '@mui/material/Button';
 import { motion } from 'framer-motion';
-import { MdTrendingUp, MdComputer, MdAccountTree, MdSecurity, MdLaunch, MdChevronRight } from 'react-icons/md';
+import { MdTrendingUp, MdComputer, MdAccountTree, MdSecurity, MdLaunch, MdChevronRight, MdAccountBalance, MdDirectionsCar } from 'react-icons/md';
 
 import SectionHeader from '@/components/SectionHeader';
 import GlassCard from '@/components/GlassCard';
@@ -29,61 +27,89 @@ interface ProjectItem {
 export default function Projects() {
   const projectsList: ProjectItem[] = [
     {
-      title: 'Leading Public Sector Bank – HRMS Portal',
-      category: 'Enterprise Fintech',
-      company: 'NeoSoft Pvt Ltd',
+      title: 'Public Sector Bank – HRMS Portal',
+      category: 'Enterprise HRMS',
+      company: 'NeoSoft Pvt. Ltd.',
       icon: <MdComputer size={20} />,
       highlights: [
-        'Developed core modules for Appraisal Management, Promotion cycles, and Talent Pipelines.',
-        'Engineered dynamic forms with custom validation schemas for employee self-evaluations.',
-        'Created modular, reusable data table views with built-in export actions and client filtering.'
+        'Developed enterprise HRMS modules for employee and HR workflows: Appraisal, Promotion, Talent Management, Reward & Recognition, and People Survey.',
+        'Built reusable UI components, dynamic forms, and Admin/Employee dashboards using React.js and Redux Toolkit.',
+        'Implemented pagination, search, filtering, and reporting dashboards; integrated REST APIs across all HRMS modules.'
       ],
-      metrics: ['Used bank-wide by employees', 'Validated dynamic forms', 'Enterprise appraisal workflows'],
-      skills: ['React.js', 'Redux Toolkit', 'Bootstrap', 'Recharts', 'Axios'],
+      metrics: ['5 HR Workflows', 'Dynamic Forms', 'REST APIs'],
+      skills: ['React.js', 'JavaScript', 'Redux Toolkit', 'Bootstrap', 'Axios', 'Recharts'],
       color: '#818CF8',
+    },
+    {
+      title: 'Loan Application / Credit Operating System',
+      category: 'Enterprise Lending',
+      company: 'NeoSoft Pvt. Ltd.',
+      icon: <MdAccountBalance size={20} />,
+      highlights: [
+        'Contributing to a multi-role lending platform with interfaces for borrower, credit officer, tenant administrator, and platform administrator.',
+        'Developing React.js and TypeScript screens, reusable components, dashboards, and forms using Redux Toolkit, React Router, and Axios.',
+        'Building consistent enterprise UI flows with Material UI, Ant Design, and Vite.'
+      ],
+      metrics: ['4 User Roles', 'TypeScript UI', 'Multi-Tenant'],
+      skills: ['React.js', 'TypeScript', 'Redux Toolkit', 'React Router', 'Axios', 'Material UI', 'Ant Design', 'Vite'],
+      color: '#60A5FA',
+    },
+    {
+      title: 'Naveo – US Dealer Portal',
+      category: 'Automotive SaaS',
+      company: 'NeoSoft Pvt. Ltd.',
+      icon: <MdDirectionsCar size={20} />,
+      highlights: [
+        'Built responsive dealer portal screens for dealership and dealer management workflows, translating Figma designs into reusable React components.',
+        'Integrated REST APIs for authentication, login, and password recovery with full loading, response, and error handling.',
+        'Delivered clean, responsive layouts using modern HTML5, CSS3, Bootstrap, and Vite.'
+      ],
+      metrics: ['Figma-to-React', 'Auth Workflows', 'Responsive UI'],
+      skills: ['React.js', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Bootstrap', 'REST APIs', 'Vite', 'Figma'],
+      color: '#F59E0B',
     },
     {
       title: 'White Label 2.0 (HorasBet Gaming Platform)',
       category: 'High-Traffic Web App',
-      company: 'HKB Development',
+      company: 'HKB Development Pvt. Ltd.',
       icon: <MdTrendingUp size={20} />,
       highlights: [
-        'Designed mobile-first UI modules for a system hosting 4000+ online games.',
-        'Built full operator dashboards, showing master admin configurations and game metrics.',
-        'Decoupled heavy data-fetching components, minimizing rendering bottlenecks.'
+        'Designed and developed responsive web and mobile interfaces for a gaming platform supporting more than 4,000 games.',
+        'Built Admin and Master Admin dashboards and integrated backend APIs with frontend modules.',
+        'Improved application performance by ~30% through code-level optimization, resolved 20+ production issues, and lifted user engagement by 15%.'
       ],
       metrics: ['30% loading speed increase', '15% user retention gain', '4000+ games integrated'],
-      skills: ['React.js', 'Redux Saga', 'JavaScript', 'Bootstrap', 'Axios'],
+      skills: ['React.js', 'Redux', 'Redux Saga', 'Bootstrap', 'Axios', 'JavaScript'],
       color: '#34D399',
       liveUrl: 'https://horasbet.com/',
     },
     {
       title: 'Edjobster (Job Portal)',
-      category: 'Full-Stack Portal',
-      company: 'Wow InfoBiz',
+      category: 'Full-Stack MERN Portal',
+      company: 'Wow InfoBiz Pvt. Ltd.',
       icon: <MdAccountTree size={20} />,
       highlights: [
-        'Built MongoDB collections, schemas, and Express controllers for job boards.',
-        'Structured candidate registration, recruiter dashboard, and admin review modules.',
-        'Programmed role-based access control (RBAC) to separate portal functionality.'
+        'Built and shipped a full-stack job portal supporting job discovery and hiring workflows for candidates, recruiters, and administrators.',
+        'Implemented authentication flows, protected routes, dynamic routing, and role-based access control.',
+        'Improved application performance by ~30% using lazy loading, memoization, and code optimization.'
       ],
-      metrics: ['Full-stack MERN stack', '3 distinct user roles', 'JWT session tokens'],
-      skills: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'JWT', 'Postman'],
+      metrics: ['Full-stack MERN stack', '3 distinct user roles', 'RBAC & Auth'],
+      skills: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Redux', 'React Router'],
       color: '#C4B5FD',
       liveUrl: 'https://edjobster.com/',
     },
     {
-      title: 'Enterprise Healthcare Platform',
-      category: 'Healthcare Tech',
-      company: 'Wow InfoBiz',
+      title: 'Enterprise Healthcare & Banking Admin',
+      category: 'Healthcare & Fintech',
+      company: 'Wow InfoBiz Pvt. Ltd.',
       icon: <MdSecurity size={20} />,
       highlights: [
-        'Implemented secure route guards, forgot-password templates, and login states.',
-        'Utilized code-splitting (React.lazy) and memoization hooks to improve render speed.',
-        'Set up index layouts and structural markup for search engines to crawl.'
+        'Designed MongoDB schemas and developed Node.js/Express.js REST API functionality with JWT authentication for an Enterprise Healthcare Platform.',
+        'Tested API endpoints using Postman and integrated them with the React.js frontend.',
+        'Developed reusable data tables with sorting, filtering, and pagination using React Table for a Private Sector Bank client admin dashboard.'
       ],
-      metrics: ['30% loading time cut', '20% organic traffic gain', 'SEO optimized markup'],
-      skills: ['React.js', 'Redux', 'React Router', 'Bootstrap', 'Lazy Loading'],
+      metrics: ['MongoDB & JWT', 'Postman Verified', 'React Table'],
+      skills: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'TypeScript', 'JWT', 'React Table', 'Postman'],
       color: '#F9A8D4',
       liveUrl: 'https://gulfpharmacy.com/',
     },
@@ -91,25 +117,35 @@ export default function Projects() {
 
   // Map metrics text to split numeric values from labels for key stat callouts
   const projectDashboardStats: Record<string, Array<{ value: string; label: string }>> = {
-    'Leading Public Sector Bank – HRMS Portal': [
-      { value: 'Bank-wide', label: 'Deployment' },
-      { value: 'Appraisal', label: 'Workflows' },
-      { value: 'Dynamic', label: 'Forms Engine' }
+    'Public Sector Bank – HRMS Portal': [
+      { value: 'Bank-wide', label: 'HRMS Portal' },
+      { value: '5 Modules', label: 'HR Workflows' },
+      { value: 'Dynamic', label: 'Forms & APIs' }
+    ],
+    'Loan Application / Credit Operating System': [
+      { value: '4 Roles', label: 'RBAC Flows' },
+      { value: 'TS + MUI', label: 'Ant Design' },
+      { value: 'Lending', label: 'Credit OS' }
+    ],
+    'Naveo – US Dealer Portal': [
+      { value: 'Figma', label: 'Component UI' },
+      { value: 'Auth API', label: 'Recovery Flow' },
+      { value: 'Vite', label: 'Fast Builds' }
     ],
     'White Label 2.0 (HorasBet Gaming Platform)': [
       { value: '+30%', label: 'UI Load Speed' },
-      { value: '+15%', label: 'User Retention' },
-      { value: '4000+', label: 'Games Hosted' }
+      { value: '+15%', label: 'Engagement' },
+      { value: '4,000+', label: 'Games Hosted' }
     ],
     'Edjobster (Job Portal)': [
       { value: 'MERN', label: 'Full-Stack' },
       { value: '3 Roles', label: 'RBAC Access' },
-      { value: 'JWT', label: 'Token Sessions' }
+      { value: '+30%', label: 'Performance' }
     ],
-    'Enterprise Healthcare Platform': [
-      { value: '+30%', label: 'UI Speedup' },
-      { value: '+20%', label: 'Organic SEO' },
-      { value: 'SEO', label: 'Meta Schema' }
+    'Enterprise Healthcare & Banking Admin': [
+      { value: 'Node/JWT', label: 'REST APIs' },
+      { value: 'MongoDB', label: 'Schema Design' },
+      { value: 'React Table', label: 'Bank Admin' }
     ]
   };
 
@@ -118,11 +154,15 @@ export default function Projects() {
     switch (color) {
       case '#818CF8': // Leading Public Sector Bank
         return 'linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%)';
+      case '#60A5FA': // Loan Application / Credit OS
+        return 'linear-gradient(135deg, #0c1e3e 0%, #1e3a8a 60%, #2563eb 100%)';
+      case '#F59E0B': // Naveo US Dealer Portal
+        return 'linear-gradient(135deg, #451a03 0%, #78350f 60%, #b45309 100%)';
       case '#34D399': // White Label
         return 'linear-gradient(135deg, #022c22 0%, #064e3b 60%, #0f766e 100%)';
       case '#C4B5FD': // Edjobster
         return 'linear-gradient(135deg, #2e1065 0%, #4c1d95 60%, #6d28d9 100%)';
-      case '#F9A8D4': // Enterprise Healthcare Platform
+      case '#F9A8D4': // Enterprise Healthcare & Banking Admin
         return 'linear-gradient(135deg, #500724 0%, #831843 60%, #9d174d 100%)';
       default:
         return 'linear-gradient(135deg, #09090b 0%, #1e293b 100%)';
@@ -178,20 +218,20 @@ export default function Projects() {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-            gap: 4,
+            gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' },
+            gap: { xs: 3, md: 3, lg: 4 },
           }}
         >
           {projectsList.map((project, idx) => {
             const stats = projectDashboardStats[project.title] || [];
             return (
-              <Box key={project.title} sx={{ display: 'flex' }}>
+              <Box key={project.title} sx={{ display: 'flex', minWidth: 0 }}>
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  style={{ width: '100%', display: 'flex' }}
+                  style={{ width: '100%', minWidth: 0, display: 'flex' }}
                 >
                   <GlassCard
                     sx={{
@@ -205,7 +245,8 @@ export default function Projects() {
                     {/* Cover / Banner Area */}
                     <Box
                       sx={{
-                        height: 120,
+                        minHeight: 120,
+                        py: 2.5,
                         background: getCoverGradient(project.color),
                         position: 'relative',
                         display: 'flex',
@@ -322,8 +363,8 @@ export default function Projects() {
                       <Box
                         sx={{
                           display: 'grid',
-                          gridTemplateColumns: 'repeat(3, 1fr)',
-                          gap: 1.5,
+                          gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                          gap: { xs: 1, md: 1.25, lg: 1.5 },
                           mb: 3.5,
                         }}
                       >

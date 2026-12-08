@@ -11,7 +11,6 @@ import GlassCard from '@/components/GlassCard';
 
 interface EducationItem {
   degree: string;
-  field: string;
   institution: string;
   university: string;
   period: string;
@@ -23,22 +22,20 @@ interface EducationItem {
 export default function Education() {
   const educationItems: EducationItem[] = [
     {
-      degree: 'Master of Technology (M.Tech)',
-      field: 'Structural Engineering',
-      institution: 'Govt. College of Engineering Amravati',
+      degree: 'M.Tech',
+      institution: 'Govt. College of Engineering, Amravati',
       university: 'Sant Gadge Baba Amravati University',
-      period: '2017 - 2019',
-      grade: '8.97 CGPI',
+      period: '2017 – 2019',
+      grade: 'CGPA: 8.97',
       color: '#818CF8', // Indigo
       bgColor: 'rgba(129, 140, 248, 0.06)',
     },
     {
-      degree: 'Bachelor of Engineering (B.E.)',
-      field: 'Civil Engineering',
-      institution: 'Saboo Siddik College of Engineering, Byculla',
+      degree: 'B.E.',
+      institution: 'Saboo Siddik College of Engineering, Mumbai',
       university: 'University of Mumbai',
-      period: '2012 - 2016',
-      grade: '7.94 CGPI',
+      period: '2012 – 2016',
+      grade: 'CGPA: 7.94',
       color: '#34D399', // Emerald
       bgColor: 'rgba(52, 211, 153, 0.06)',
     },
@@ -72,18 +69,18 @@ export default function Education() {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-            gap: 4,
+            gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' },
+            gap: { xs: 3, md: 3, lg: 4 },
           }}
         >
           {educationItems.map((edu, index) => (
-            <Box key={edu.field} sx={{ display: 'flex' }}>
+            <Box key={edu.degree} sx={{ display: 'flex', minWidth: 0 }}>
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.15 }}
-                style={{ width: '100%', display: 'flex' }}
+                style={{ width: '100%', minWidth: 0, display: 'flex' }}
               >
                 <GlassCard
                   sx={{
@@ -132,31 +129,19 @@ export default function Education() {
                       </Box>
                     </Box>
 
-                    {/* Degree & Field */}
+                    {/* Degree */}
                     <Typography 
                       variant="h5" 
                       sx={{ 
                         fontWeight: 800, 
                         fontFamily: 'var(--font-outfit), sans-serif',
                         lineHeight: 1.3,
-                        mb: 1,
+                        mb: 2.5,
                         fontSize: { xs: '1.25rem', md: '1.35rem' },
                         color: 'text.primary'
                       }}
                     >
                       {edu.degree}
-                    </Typography>
-                    
-                    <Typography 
-                      variant="subtitle1" 
-                      sx={{ 
-                        fontWeight: 650, 
-                        color: edu.color,
-                        mb: 2.5,
-                        fontSize: '1rem'
-                      }}
-                    >
-                      {edu.field}
                     </Typography>
 
                     {/* College & University */}
@@ -196,7 +181,7 @@ export default function Education() {
                         border: (theme) => `1px solid ${theme.palette.divider}`,
                       }}
                     >
-                      <Typography variant="body2" sx={{ fontWeight: 700, color: edu.color, fontFamily: 'monospace' }}>
+                      <Typography variant="body2" sx={{ fontWeight: 700, color: edu.color, fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
                         {edu.grade}
                       </Typography>
                     </Box>

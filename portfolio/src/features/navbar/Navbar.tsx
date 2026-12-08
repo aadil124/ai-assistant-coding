@@ -24,6 +24,7 @@ const navItems = [
   { label: 'Experience', id: 'experience' },
   { label: 'Skills', id: 'skills' },
   { label: 'Projects', id: 'projects' },
+  { label: 'GitHub', id: 'github-repos' },
   { label: 'Certifications', id: 'certifications' },
   { label: 'Education', id: 'education' },
   { label: 'Contact', id: 'contact' },
@@ -40,7 +41,15 @@ export default function Navbar() {
 
   // Scroll spy
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId: number | null = null;
+    const updateActiveSection = () => {
+      rafId = null;
+      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60;
+      if (nearBottom) {
+        setActiveSection('contact');
+        return;
+      }
+
       const scrollPosition = window.scrollY + 140;
       for (const item of navItems) {
         const el = document.getElementById(item.id);
@@ -53,8 +62,20 @@ export default function Navbar() {
         }
       }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateActiveSection);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
   }, []);
 
   const scrollToSection = (id: string) => {
@@ -104,19 +125,21 @@ export default function Navbar() {
                 fontWeight: 800,
                 cursor: 'pointer',
                 fontFamily: 'var(--font-outfit), system-ui, sans-serif',
-                fontSize: { xs: '1.15rem', md: '1.3rem' },
+                fontSize: { xs: '1.05rem', sm: '1.15rem', md: '1.05rem', lg: '1.25rem' },
                 letterSpacing: '-0.03em',
                 userSelect: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 0.5,
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
               }}
             >
               <span className="text-gradient">Mohd Adil Ansari</span>
             </Typography>
 
             {/* Desktop Nav with Sliding Active Indicator */}
-            <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 0.5 }}>
+            <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: { md: 0.125, lg: 0.5, xl: 0.75 }, minWidth: 0 }}>
               {navItems.map((item) => (
                 <Button
                   key={item.id}
@@ -124,11 +147,12 @@ export default function Navbar() {
                   sx={{
                     color: activeSection === item.id ? 'text.primary' : 'text.secondary',
                     fontWeight: activeSection === item.id ? 600 : 400,
-                    fontSize: '0.8125rem',
-                    px: 2,
+                    fontSize: { md: '0.75rem', lg: '0.8125rem' },
+                    px: { md: 0.85, lg: 1.4, xl: 1.75 },
                     py: 1,
                     borderRadius: '8px',
                     minWidth: 'auto',
+                    whiteSpace: 'nowrap',
                     transition: 'all 0.25s ease',
                     position: 'relative',
                     '&:hover': {
@@ -185,7 +209,7 @@ export default function Navbar() {
             </Box>
 
             {/* Right Utilities */}
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, md: 1 } }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, md: 0.75, lg: 1 }, flexShrink: 0 }}>
               <IconButton
                 onClick={toggleColorMode}
                 size="small"
@@ -212,16 +236,17 @@ export default function Navbar() {
 
               <Button
                 component="a"
-                href="/Mohd_Adil_Ansari_Resume.pdf"
+                href="/api/resume"
                 download="Mohd_Adil_Ansari_Resume.pdf"
                 variant="contained"
                 size="small"
                 startIcon={<MdFileDownload size={16} />}
                 sx={{
                   display: { xs: 'none', sm: 'inline-flex' },
-                  px: 2.25,
+                  px: { sm: 2, md: 1.5, lg: 2.25 },
                   py: 1,
-                  fontSize: '0.8125rem',
+                  fontSize: { md: '0.75rem', lg: '0.8125rem' },
+                  whiteSpace: 'nowrap',
                 }}
               >
                 Resume
@@ -316,7 +341,7 @@ export default function Navbar() {
           <Box sx={{ pt: 2, borderTop: (theme) => `1px solid ${theme.palette.divider}` }}>
             <Button
               component="a"
-              href="/Mohd_Adil_Ansari_Resume.pdf"
+              href="/api/resume"
               download="Mohd_Adil_Ansari_Resume.pdf"
               variant="contained"
               fullWidth

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
@@ -36,9 +37,9 @@ export default function About() {
       icon: <MdSwapHoriz size={22} />
     },
     { 
-      value: '5+', 
+      value: '6', 
       label: 'Industry Domains', 
-      desc: 'Banking, Gaming, Healthcare, HRMS', 
+      desc: 'Banking, HRMS, Lending, Healthcare, Gaming, Recruitment', 
       color: '#EC4899', 
       bgColor: 'rgba(236, 72, 153, 0.08)',
       icon: <MdDomain size={22} />
@@ -75,8 +76,8 @@ export default function About() {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '5fr 7fr' },
-            gap: { xs: 5, md: 7 },
+            gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 5fr) minmax(0, 7fr)' },
+            gap: { xs: 4, md: 5, lg: 7 },
             alignItems: 'center',
             mb: { xs: 6, md: 8 },
           }}
@@ -127,22 +128,30 @@ export default function About() {
                 }}
               >
                 <Box
-                  component="img"
-                  src="/profile.jpg"
-                  alt="Mohd Adil Ansari Portrait"
                   sx={{
+                    position: 'relative',
                     width: '100%',
-                    height: 'auto',
                     aspectRatio: '1 / 1',
-                    objectFit: 'cover',
-                    objectPosition: 'center 15%',
-                    display: 'block',
-                    transition: 'transform 0.5s ease',
-                    '&:hover': {
+                    overflow: 'hidden',
+                    '& img': {
+                      transition: 'transform 0.5s ease',
+                    },
+                    '&:hover img': {
                       transform: 'scale(1.03)',
-                    }
+                    },
                   }}
-                />
+                >
+                  <Image
+                    src="/profile.jpg"
+                    alt="Mohd Adil Ansari Portrait"
+                    fill
+                    sizes="(max-width: 900px) 340px, 460px"
+                    style={{
+                      objectFit: 'cover',
+                      objectPosition: 'center 15%',
+                    }}
+                  />
+                </Box>
               </GlassCard>
             </Box>
           </motion.div>
@@ -177,13 +186,13 @@ export default function About() {
             </Box>
             
             <Typography variant="body1" color="text.secondary" sx={{ mb: 2.5, lineHeight: 1.8, fontSize: { xs: '0.875rem', md: '0.9375rem' } }}>
-              I am a passionate Frontend Engineer with 4+ years of professional experience specializing in building responsive, high-performance, and scalable web applications. My core expertise lies in React, TypeScript, JavaScript, Redux Toolkit, and Material UI, with a strong track record of designing intuitive user interfaces and optimizing performance for enterprise-grade applications.
+              I am a Full Stack Developer with 4+ years of experience in React.js and the MERN stack, building enterprise web applications from UI to REST APIs and MongoDB. My hands-on expertise covers JWT authentication, role-based access control, MongoDB schema design, Redux Toolkit, TypeScript, and performance optimization.
             </Typography>
             <Typography variant="body1" color="text.secondary" sx={{ mb: 2.5, lineHeight: 1.8, fontSize: { xs: '0.875rem', md: '0.9375rem' } }}>
-              I focus on implementing seamless REST API integrations, robust state management, and modern responsive design patterns to deliver premium user experiences. At NeoSoft, I build module screens for a leading public sector bank&apos;s HRMS Portal. Previously, I designed responsive interfaces for high-traffic gaming portals handling 4000+ games and client admin panels.
+              I have delivered production applications across banking, HRMS, lending, healthcare, gaming, and recruitment domains. At NeoSoft Pvt. Ltd., I work across a public sector bank&apos;s HRMS Portal, a multi-role Loan Application / Credit Operating System, and the Naveo US Dealer Portal—alongside AI-assisted tools like Cursor and GitHub Copilot with thorough code review.
             </Typography>
             <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8, fontSize: { xs: '0.875rem', md: '0.9375rem' } }}>
-              Whether it is building custom data-tables with client-side caching, structuring secure role-based access control, or engineering responsive dashboard grids — I focus on <strong>web performance, clean architecture, and high usability.</strong>
+              Whether it is translating Figma designs into reusable React components, designing MongoDB schemas and Express REST APIs, or building data-heavy dashboards — I focus on <strong>clean architecture, web performance, and reliable end-to-end delivery.</strong>
             </Typography>
           </motion.div>
         </Box>
@@ -192,8 +201,8 @@ export default function About() {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr 1fr', md: '1fr 1fr 1fr 1fr' },
-            gap: 3,
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' },
+            gap: { xs: 2, md: 2.5, lg: 3 },
           }}
         >
           {stats.map((stat, index) => (
@@ -203,7 +212,7 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              style={{ display: 'flex' }}
+              style={{ display: 'flex', minWidth: 0 }}
             >
               <GlassCard
                 sx={{

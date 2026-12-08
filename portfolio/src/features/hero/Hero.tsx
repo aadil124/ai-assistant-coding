@@ -43,11 +43,11 @@ export default function Hero() {
       id="home"
       className="bg-grid"
       sx={{
-        minHeight: { xs: 'auto', md: '80vh', lg: '75vh' },
+        minHeight: { xs: 'auto', md: 'min(82vh, 760px)' },
         display: 'flex',
         alignItems: 'center',
-        pt: { xs: 8, md: 10 },
-        pb: { xs: 4, md: 6 },
+        pt: { xs: 10, md: 12, lg: 13 },
+        pb: { xs: 6, md: 7, lg: 8 },
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -94,13 +94,13 @@ export default function Hero() {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '6.5fr 5.5fr' },
-            gap: { xs: 6, md: 7 },
+            gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1.12fr) minmax(0, 1fr)', lg: 'minmax(0, 6.2fr) minmax(0, 5.8fr)' },
+            gap: { xs: 5, md: 4, lg: 6, xl: 8 },
             alignItems: 'center',
           }}
         >
           {/* Left Text */}
-          <Box sx={{ textAlign: { xs: 'center', md: 'left' } }}>
+          <Box sx={{ textAlign: { xs: 'center', md: 'left' }, minWidth: 0 }}>
             <motion.div
               variants={containerVariants}
               initial="hidden"
@@ -143,7 +143,7 @@ export default function Hero() {
                       boxShadow: '0 0 8px #10B981',
                     }}
                   />
-                  Available for Senior Web & MERN Roles
+                  Available for Full Stack (MERN) &amp; React.js Roles
                 </Box>
               </motion.div>
 
@@ -153,7 +153,7 @@ export default function Hero() {
                   variant="h1"
                   component="h1"
                   sx={{
-                    fontSize: { xs: '2.15rem', sm: '3.25rem', md: '4.25rem' },
+                    fontSize: { xs: '2.1rem', sm: '2.9rem', md: '2.65rem', lg: '3.45rem', xl: '3.9rem' },
                     fontWeight: 900,
                     lineHeight: 1.1,
                     mb: 2,
@@ -171,7 +171,7 @@ export default function Hero() {
                   variant="h3"
                   component="h2"
                   sx={{
-                    fontSize: { xs: '1.35rem', sm: '1.65rem', md: '1.85rem' },
+                    fontSize: { xs: '1.15rem', sm: '1.4rem', md: '1.3rem', lg: '1.55rem', xl: '1.7rem' },
                     fontWeight: 650,
                     color: 'text.secondary',
                     mb: 3,
@@ -179,7 +179,7 @@ export default function Hero() {
                     letterSpacing: '-0.015em',
                   }}
                 >
-                  Frontend Developer (React Js Developer)
+                  Full Stack Developer (MERN)
                 </Typography>
               </motion.div>
 
@@ -190,13 +190,14 @@ export default function Hero() {
                   component="p"
                   color="text.secondary"
                   sx={{
-                    fontSize: { xs: '0.875rem', md: '0.975rem' },
+                    fontSize: { xs: '0.875rem', md: '0.925rem', lg: '0.975rem' },
                     mb: 4.5,
                     maxWidth: 540,
+                    mx: { xs: 'auto', md: 0 },
                     lineHeight: 1.8,
                   }}
                 >
-                  Frontend Engineer with 4+ years of professional experience specializing in building responsive, high-performance web applications with React, TypeScript, Redux Toolkit, and Material UI.
+                  Full Stack Developer with 4+ years of experience in React.js and the MERN stack, building enterprise web applications from UI to REST APIs and MongoDB—with JWT auth, RBAC, Redux Toolkit, and AI-assisted delivery.
                 </Typography>
               </motion.div>
 
@@ -279,17 +280,47 @@ export default function Hero() {
                   }}
                 >
                   <Stack spacing={2.5} sx={{ alignItems: 'center' }}>
-                    <Box sx={{ color: 'primary.main', opacity: 0.95, cursor: 'pointer', display: 'flex' }}>
+                    <Box
+                      onClick={() => setActiveTab('profile.json')}
+                      title="profile.json"
+                      sx={{
+                        color: activeTab === 'profile.json' ? 'primary.main' : 'text.secondary',
+                        opacity: activeTab === 'profile.json' ? 0.95 : 0.6,
+                        cursor: 'pointer',
+                        display: 'flex',
+                        '&:hover': { opacity: 0.95 },
+                      }}
+                    >
                       <VscFiles size={20} />
                     </Box>
-                    <Box sx={{ color: 'text.secondary', opacity: 0.6, cursor: 'pointer', display: 'flex', '&:hover': { opacity: 0.9 } }}>
+                    <Box
+                      onClick={() => setActiveTab('experience.md')}
+                      title="experience.md"
+                      sx={{
+                        color: activeTab === 'experience.md' ? 'primary.main' : 'text.secondary',
+                        opacity: activeTab === 'experience.md' ? 0.95 : 0.6,
+                        cursor: 'pointer',
+                        display: 'flex',
+                        '&:hover': { opacity: 0.95 },
+                      }}
+                    >
                       <VscSearch size={20} />
                     </Box>
-                    <Box sx={{ color: 'text.secondary', opacity: 0.6, cursor: 'pointer', display: 'flex', '&:hover': { opacity: 0.9 } }}>
+                    <Box
+                      onClick={() => setActiveTab('tech.sh')}
+                      title="tech.sh"
+                      sx={{
+                        color: activeTab === 'tech.sh' ? 'primary.main' : 'text.secondary',
+                        opacity: activeTab === 'tech.sh' ? 0.95 : 0.6,
+                        cursor: 'pointer',
+                        display: 'flex',
+                        '&:hover': { opacity: 0.95 },
+                      }}
+                    >
                       <VscSourceControl size={20} />
                     </Box>
                   </Stack>
-                  <Box sx={{ color: 'text.secondary', opacity: 0.5, cursor: 'pointer', display: 'flex', '&:hover': { opacity: 0.8 } }}>
+                  <Box sx={{ color: 'text.secondary', opacity: 0.45, display: 'flex' }}>
                     <VscSettingsGear size={18} />
                   </Box>
                 </Box>
@@ -388,7 +419,7 @@ export default function Hero() {
                   {/* Code Body with Line Numbers */}
                   <Box
                     sx={{
-                      p: 2.5,
+                      p: { xs: 2, md: 2, lg: 2.5 },
                       minHeight: 270,
                       overflowX: 'auto',
                       display: 'flex',
@@ -404,14 +435,14 @@ export default function Hero() {
                         color: 'text.secondary',
                         opacity: 0.35,
                         userSelect: 'none',
-                        fontFamily: '"JetBrains Mono", "Fira Code", monospace',
-                        fontSize: { xs: '0.725rem', md: '0.775rem' },
+                        fontFamily: 'var(--font-jetbrains-mono), monospace',
+                        fontSize: { xs: '0.725rem', md: '0.68rem', lg: '0.75rem', xl: '0.785rem' },
                         lineHeight: 1.7,
                       }}
                     >
                       {activeTab === 'profile.json' && ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(n => <div key={n}>{n}</div>)}
-                      {activeTab === 'experience.md' && ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'].map(n => <div key={n}>{n}</div>)}
-                      {activeTab === 'tech.sh' && ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(n => <div key={n}>{n}</div>)}
+                      {activeTab === 'experience.md' && ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(n => <div key={n}>{n}</div>)}
+                      {activeTab === 'tech.sh' && ['1', '2', '3', '4', '5', '6', '7', '8'].map(n => <div key={n}>{n}</div>)}
                     </Box>
 
                     {/* Actual code snippets */}
@@ -420,8 +451,8 @@ export default function Hero() {
                         <Typography
                           component="pre"
                           sx={(theme) => ({
-                            fontFamily: '"JetBrains Mono", "Fira Code", monospace',
-                            fontSize: { xs: '0.725rem', md: '0.775rem' },
+                            fontFamily: 'var(--font-jetbrains-mono), monospace',
+                            fontSize: { xs: '0.725rem', md: '0.68rem', lg: '0.75rem', xl: '0.785rem' },
                             lineHeight: 1.7,
                             m: 0,
                             color: theme.palette.mode === 'dark' ? '#E2E8F0' : '#334155',
@@ -444,13 +475,13 @@ export default function Hero() {
                           {'\n  '}
                           <span className="key">{'"name"'}</span>: <span className="string">{'"Mohd Adil Ansari"'}</span>,
                           {'\n  '}
-                          <span className="key">{'"role"'}</span>: <span className="string">{'"Frontend Developer (React Js Developer)"'}</span>,
+                          <span className="key">{'"role"'}</span>: <span className="string">{'"Full Stack Developer (MERN)"'}</span>,
                           {'\n  '}
-                          <span className="key">{'"focus"'}</span>: <span className="string">{'"Scalable MERN Architectures"'}</span>,
+                          <span className="key">{'"focus"'}</span>: <span className="string">{'"React.js | Node.js | MongoDB"'}</span>,
                           {'\n  '}
                           <span className="key">{'"metrics"'}</span>: <span className="bracket">{'{'}</span>
                           {'\n    '}
-                          <span className="key">{'"loadingSpeed"'}</span>: <span className="string">{'"+30% Increase"'}</span>,
+                          <span className="key">{'"loadingSpeed"'}</span>: <span className="string">{'"+30% Optimization"'}</span>,
                           {'\n    '}
                           <span className="key">{'"gamesManaged"'}</span>: <span className="number">4000</span>
                           {'\n  '}
@@ -464,8 +495,8 @@ export default function Hero() {
                         <Typography
                           component="pre"
                           sx={(theme) => ({
-                            fontFamily: '"JetBrains Mono", "Fira Code", monospace',
-                            fontSize: { xs: '0.725rem', md: '0.775rem' },
+                            fontFamily: 'var(--font-jetbrains-mono), monospace',
+                            fontSize: { xs: '0.725rem', md: '0.68rem', lg: '0.75rem', xl: '0.785rem' },
                             lineHeight: 1.7,
                             m: 0,
                             color: theme.palette.mode === 'dark' ? '#E2E8F0' : '#334155',
@@ -485,17 +516,17 @@ export default function Hero() {
                         >
                           <span className="title"># Experience Highlights</span>
                           {'\n\n'}
-                          <span className="bullet">*</span> <span className="highlight">NeoSoft (Present)</span>
+                          <span className="bullet">*</span> <span className="highlight">NeoSoft Pvt. Ltd. (Sep 2025 - Present)</span>
                           {'\n  '}
-                          - Built core HRMS modules for a leading public sector bank.
+                          - Full Stack Developer: HRMS, Credit OS &amp; US Dealer Portal.
                           {'\n  '}
-                          - Engineered dynamic appraisal forms.
+                          - Built React.js/TypeScript UIs, Redux Toolkit &amp; REST APIs.
                           {'\n\n'}
-                          <span className="bullet">*</span> <span className="highlight">HKB Development (2024 - 2025)</span>
+                          <span className="bullet">*</span> <span className="highlight">HKB Development (Mar 2024 - Mar 2025)</span>
                           {'\n  '}
-                          - Restructured microservices for gaming panels.
+                          - Built gaming UI (4,000+ games) &amp; Admin dashboards.
                           {'\n  '}
-                          - Increased web vitals loading speed by 30%.
+                          - Improved performance by ~30% and engagement by 15%.
                         </Typography>
                       )}
 
@@ -503,8 +534,8 @@ export default function Hero() {
                         <Typography
                           component="pre"
                           sx={(theme) => ({
-                            fontFamily: '"JetBrains Mono", "Fira Code", monospace',
-                            fontSize: { xs: '0.725rem', md: '0.775rem' },
+                            fontFamily: 'var(--font-jetbrains-mono), monospace',
+                            fontSize: { xs: '0.725rem', md: '0.68rem', lg: '0.75rem', xl: '0.785rem' },
                             lineHeight: 1.7,
                             m: 0,
                             color: theme.palette.mode === 'dark' ? '#E2E8F0' : '#334155',
@@ -525,11 +556,11 @@ export default function Hero() {
                           {'\n'}
                           Listing core stack competencies...
                           {'\n\n'}
-                          <span className="success">[Frontend]</span> React.js, NextJS (App Router), TS, Redux
+                          <span className="success">[Full Stack]</span> React.js, Node.js, Express.js, MongoDB, JWT, RBAC
                           {'\n'}
-                          <span className="success">[Backend] </span> Node.js, Express.js, MongoDB, JWT, RBAC
+                          <span className="success">[Frontend]  </span> TypeScript, JS (ES6+), Redux Toolkit, Vite, MUI
                           {'\n'}
-                          <span className="success">[Libraries]</span> Material-UI (MUI), Recharts, Axios
+                          <span className="success">[AI Tools]  </span> Cursor, GitHub Copilot, Claude, Antigravity
                           {'\n\n'}
                           <span className="warning">[Status]</span> Recruiter connection channels verified.
                         </Typography>

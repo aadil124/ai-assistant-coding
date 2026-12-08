@@ -20,52 +20,52 @@ import GlassCard from '@/components/GlassCard';
 export default function Skills() {
   const skillCategories = [
     {
-      title: 'Frontend',
-      icon: <MdCode size={22} />,
-      skills: ['React.js', 'Next.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'React Router'],
-      color: '#818CF8',
-      bgColor: 'rgba(129, 140, 248, 0.06)',
-      borderColor: 'rgba(129, 140, 248, 0.15)',
-    },
-    {
-      title: 'Backend',
+      title: 'Full Stack',
       icon: <MdStorage size={22} />,
-      skills: ['Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'Axios', 'JWT'],
+      skills: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST API Development', 'JWT Authentication', 'Role-Based Access Control'],
       color: '#34D399',
       bgColor: 'rgba(52, 211, 153, 0.06)',
       borderColor: 'rgba(52, 211, 153, 0.15)',
     },
     {
+      title: 'Frontend',
+      icon: <MdCode size={22} />,
+      skills: ['React.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'React Router', 'Responsive Design'],
+      color: '#818CF8',
+      bgColor: 'rgba(129, 140, 248, 0.06)',
+      borderColor: 'rgba(129, 140, 248, 0.15)',
+    },
+    {
       title: 'State Management',
       icon: <MdSettings size={22} />,
-      skills: ['Redux Toolkit', 'Redux Saga', 'Context API'],
+      skills: ['Redux', 'Redux Toolkit', 'Redux Saga'],
       color: '#C4B5FD',
       bgColor: 'rgba(196, 181, 253, 0.06)',
       borderColor: 'rgba(196, 181, 253, 0.15)',
     },
     {
-      title: 'AI Skills',
-      icon: <MdSmartToy size={22} />,
-      skills: ['LLM APIs (OpenAI, Claude, Gemini)', 'Prompt Engineering', 'AI-Assisted Coding & Debugging', 'Replit AI', 'Cursor', 'Google Antigravity', 'Agentic AI Workflows'],
-      color: '#60A5FA',
-      bgColor: 'rgba(96, 165, 250, 0.06)',
-      borderColor: 'rgba(96, 165, 250, 0.15)',
-    },
-    {
-      title: 'UI Frameworks',
+      title: 'UI Libraries',
       icon: <MdLayers size={22} />,
-      skills: ['Material UI', 'Tailwind CSS', 'Bootstrap', 'Ant Design'],
+      skills: ['Material UI', 'Ant Design', 'Bootstrap', 'React Table', 'Recharts'],
       color: '#FCD34D',
       bgColor: 'rgba(252, 211, 77, 0.06)',
       borderColor: 'rgba(252, 211, 77, 0.15)',
     },
     {
-      title: 'Dev Tools & Agile',
+      title: 'Tools & Practices',
       icon: <MdBuild size={22} />,
-      skills: ['Git & GitHub', 'Jira', 'Postman', 'Agile', 'Responsive Design', 'Performance Optimization'],
+      skills: ['Git', 'GitHub', 'Vite', 'Axios', 'Postman', 'Jira', 'Figma', 'Agile/Scrum', 'Performance Optimization'],
       color: '#F9A8D4',
       bgColor: 'rgba(249, 168, 212, 0.06)',
       borderColor: 'rgba(249, 168, 212, 0.15)',
+    },
+    {
+      title: 'AI-Assisted Development',
+      icon: <MdSmartToy size={22} />,
+      skills: ['Cursor', 'GitHub Copilot', 'Claude', 'Antigravity', 'Prompt Engineering'],
+      color: '#60A5FA',
+      bgColor: 'rgba(96, 165, 250, 0.06)',
+      borderColor: 'rgba(96, 165, 250, 0.15)',
     },
   ];
 
@@ -97,8 +97,8 @@ export default function Skills() {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
-            gap: 3,
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' },
+            gap: { xs: 2.5, md: 2.5, lg: 3 },
           }}
         >
           {skillCategories.map((category, idx) => (
@@ -108,7 +108,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
               transition={{ duration: 0.4, delay: idx * 0.06 }}
-              style={{ width: '100%', display: 'flex' }}
+              style={{ width: '100%', minWidth: 0, display: 'flex' }}
             >
               <GlassCard
                 sx={{

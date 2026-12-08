@@ -34,7 +34,7 @@ export default function Certifications() {
     {
       title: 'Full Stack Certification Program in Web Development',
       issuer: 'Career Advancement Program',
-      year: '2022 - 2023',
+      year: '2022–2023',
       color: '#818CF8',
       bgColor: 'rgba(129, 140, 248, 0.06)',
       description: 'Comprehensive program covering the MERN Stack (MongoDB, Express, React, Node) along with data structures and API testing.',
@@ -88,18 +88,18 @@ export default function Certifications() {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-            gap: 3,
+            gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' },
+            gap: { xs: 2.5, md: 3 },
           }}
         >
           {certs.map((cert, index) => (
-            <Box key={cert.title} sx={{ display: 'flex' }}>
+            <Box key={cert.title} sx={{ display: 'flex', minWidth: 0 }}>
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.06 }}
-                style={{ width: '100%', display: 'flex' }}
+                style={{ width: '100%', minWidth: 0, display: 'flex' }}
               >
                 <GlassCard
                   sx={{

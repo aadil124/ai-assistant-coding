@@ -122,14 +122,12 @@ export default function Contact() {
     {
       icon: <MdLocationOn size={20} />,
       label: 'Location',
-      value: 'Bhiwandi, Mumbai, India',
-      url: 'https://maps.google.com/?q=Bhiwandi+Thane+Mumbai+India',
+      value: 'Thane, Maharashtra, India',
+      url: 'https://maps.google.com/?q=Thane+Maharashtra+India',
       color: '#F9A8D4',
       bgColor: 'rgba(249, 168, 212, 0.08)',
     },
   ];
-
-  type HTMLInputChangeEvent = React.ChangeEvent<HTMLInputElement>;
 
   return (
     <Box 
@@ -159,12 +157,12 @@ export default function Contact() {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '5fr 7fr' },
-            gap: { xs: 5, md: 6 },
+            gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 5fr) minmax(0, 7fr)' },
+            gap: { xs: 4, md: 4, lg: 6 },
           }}
         >
           {/* Contact Details */}
-          <Box>
+          <Box sx={{ minWidth: 0 }}>
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -184,16 +182,18 @@ export default function Contact() {
                 Let&apos;s <span className="text-gradient">Collaborate</span>
               </Typography>
               <Typography variant="body1" color="text.secondary" sx={{ mb: 4, lineHeight: 1.75 }}>
-                I am actively seeking roles as a Senior Frontend / MERN Developer. Open to permanent positions, remote contracts, or project consulting.
+                I am actively seeking roles as a Full Stack Developer (MERN). Open to permanent positions, remote contracts, or project consulting.
               </Typography>
 
               <Stack spacing={2.5}>
-                {contactDetails.map((detail) => (
+                {contactDetails.map((detail) => {
+                  const isExternal = detail.url.startsWith('http');
+                  return (
                   <a
                     key={detail.label}
                     href={detail.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
                     style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
                   >
                     <GlassCard
@@ -246,6 +246,7 @@ export default function Contact() {
                             fontWeight: 700, 
                             fontSize: { xs: '0.9375rem', md: '0.9rem' },
                             color: 'text.primary',
+                            wordBreak: 'break-word',
                           }}
                         >
                           {detail.value}
@@ -253,13 +254,14 @@ export default function Contact() {
                       </Box>
                     </GlassCard>
                   </a>
-                ))}
+                  );
+                })}
               </Stack>
             </motion.div>
           </Box>
 
           {/* Form Card */}
-          <Box>
+          <Box sx={{ minWidth: 0 }}>
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}

@@ -74,7 +74,7 @@ export default function Timeline({ items }: TimelineProps) {
                   borderRadius: '50%',
                   bgcolor: (theme) => theme.palette.background.paper,
                   border: (theme) => `2.5px solid ${isLatest ? theme.palette.primary.main : theme.palette.secondary.main}`,
-                  boxShadow: (theme) => `0 0 10px ${pulseBgColor}`,
+                  boxShadow: `0 0 10px ${pulseBgColor}`,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',

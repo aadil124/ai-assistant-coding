@@ -20,7 +20,7 @@ export default function Home() {
       <Navbar />
 
       {/* Main sections container */}
-      <Box component="main" sx={{ flexGrow: 1, overflowX: 'hidden' }}>
+      <Box component="main" sx={{ flexGrow: 1, overflowX: 'clip' }}>
         <Hero />
         <About />
         <Experience />

@@ -19,7 +19,7 @@ export default function Footer() {
 
   const socials = [
     { icon: <FaGithub size={16} />, url: 'https://github.com/aadil124', label: 'GitHub' },
-    { icon: <FaLinkedin size={16} />, url: 'https://www.linkedin.com', label: 'LinkedIn' },
+    { icon: <FaLinkedin size={16} />, url: 'https://www.linkedin.com/in/aadil124/', label: 'LinkedIn' },
     { icon: <FaEnvelope size={16} />, url: 'mailto:ansariaadil2623@gmail.com', label: 'Email' },
     { icon: <FaWhatsapp size={16} />, url: 'https://wa.me/917276450124', label: 'WhatsApp' },
   ];
@@ -38,7 +38,7 @@ export default function Footer() {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '1.2fr 1.6fr 1.2fr' },
+            gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 1.2fr)' },
             gap: 4,
             alignItems: 'center',
           }}
@@ -57,8 +57,8 @@ export default function Footer() {
             >
               Mohd Adil Ansari
             </Typography>
-            <Typography variant="caption" color="text.secondary" sx={{ maxWidth: 260, mx: { xs: 'auto', md: 0 }, display: 'block', lineHeight: 1.5, fontSize: { xs: '0.875rem', md: '0.725rem' } }}>
-              Frontend Developer (React Js Developer) crafting high-performance web applications.
+            <Typography variant="caption" color="text.secondary" sx={{ maxWidth: 280, mx: { xs: 'auto', md: 0 }, display: 'block', lineHeight: 1.5, fontSize: { xs: '0.875rem', md: '0.725rem' } }}>
+              Full Stack Developer (MERN) crafting high-performance web applications.
             </Typography>
           </Box>
 

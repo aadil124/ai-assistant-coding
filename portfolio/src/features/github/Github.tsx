@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
@@ -13,6 +13,7 @@ import { FaGithub, FaStar } from 'react-icons/fa';
 import { GoGitCommit, GoGitPullRequest } from 'react-icons/go';
 import SectionHeader from '@/components/SectionHeader';
 import GlassCard from '@/components/GlassCard';
+import { useColorMode } from '@/app/providers';
 import { GitHubRepo } from '@/utils/fallbackData';
 
 const langColors: { [key: string]: string } = {
@@ -32,6 +33,7 @@ const getContribColors = (mode: 'light' | 'dark') => {
 };
 
 export default function Github() {
+  const { mode } = useColorMode();
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -75,6 +77,9 @@ export default function Github() {
     }
     return grid;
   };
+
+  const contribColors = useMemo(() => getContribColors(mode), [mode]);
+  const contribGrid = useMemo(() => generateContributionGrid(mode), [mode]);
 
   const dashboardStats = [
     { value: '1,420+', label: 'Total Commits', icon: <GoGitCommit size={16} />, color: '#818CF8', bgColor: 'rgba(129, 140, 248, 0.08)' },
@@ -128,14 +133,14 @@ export default function Github() {
               <Box
                 sx={{
                   display: 'grid',
-                  gridTemplateColumns: { xs: '1fr', md: '4.5fr 7.5fr' },
-                  gap: 4,
+                  gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 5fr) minmax(0, 7fr)' },
+                  gap: { xs: 3, md: 3, lg: 4 },
                   alignItems: 'center',
                   mb: 4.5,
                 }}
               >
                 {/* Profile Summary Widget */}
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2.5 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2.5, minWidth: 0 }}>
                   <Avatar
                     src="https://github.com/aadil124.png"
                     alt="Mohd Adil Ansari"
@@ -166,7 +171,7 @@ export default function Github() {
                       @aadil124
                     </Typography>
                     <Typography variant="caption" color="text.secondary" sx={{ display: 'block', lineHeight: 1.4, fontSize: { xs: '0.875rem', md: '0.75rem' } }}>
-                      Frontend Developer (React Js Developer) specializing in React, Node.js, and high-performance SaaS tools.
+                      Full Stack Developer (MERN) specializing in React.js, Node.js, Express.js, MongoDB, and AI-assisted delivery.
                     </Typography>
                   </Box>
                 </Box>
@@ -265,24 +270,29 @@ export default function Github() {
 
                 {/* Horizontal Scroll wrapper for mobile graph viewports */}
                 <Box sx={{ overflowX: 'auto', pb: 1, width: '100%' }}>
-                  <Box sx={{ minWidth: 420, display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                  <Box sx={{ minWidth: { xs: 420, md: '100%' }, display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     {/* Rows */}
                     {(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const).map((dayName, dIdx) => {
-                      const mode = (typeof window !== 'undefined' && document.documentElement.classList.contains('theme-light')) ? 'light' : 'dark';
-                      const rowData = generateContributionGrid(mode)[dIdx] || [];
+                      const rowData = contribGrid[dIdx] || [];
                       
                       return (
-                        <Box key={dayName} sx={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                        <Box
+                          key={dayName}
+                          sx={{
+                            display: 'grid',
+                            gridTemplateColumns: '28px repeat(24, minmax(10px, 1fr))',
+                            alignItems: 'center',
+                            gap: { xs: '3px', md: '4px' },
+                          }}
+                        >
                           {/* Day Label */}
                           <Typography
                             variant="caption"
                             sx={{
-                              width: 26,
-                              fontSize: '0.55rem',
+                              fontSize: '0.6rem',
                               color: 'text.secondary',
                               opacity: dIdx % 2 === 1 ? 0.7 : 0, // Show Mon, Wed, Fri only like standard GitHub
                               userSelect: 'none',
-                              mr: 0.5,
                             }}
                           >
                             {dayName}
@@ -298,14 +308,15 @@ export default function Github() {
                             >
                               <Box
                                 sx={{
-                                  width: 11,
-                                  height: 11,
-                                  borderRadius: '2px',
+                                  width: '100%',
+                                  aspectRatio: '1 / 1',
+                                  maxHeight: 18,
+                                  borderRadius: '3px',
                                   bgcolor: cell.color,
                                   cursor: 'pointer',
                                   transition: 'transform 0.1s ease',
                                   '&:hover': {
-                                    transform: 'scale(1.25)',
+                                    transform: 'scale(1.2)',
                                     zIndex: 1,
                                   }
                                 }}
@@ -323,21 +334,17 @@ export default function Github() {
                   <Typography variant="caption" sx={{ fontSize: '0.625rem', color: 'text.secondary' }}>
                     Less
                   </Typography>
-                  {[0, 1, 2, 3, 4].map((level) => {
-                    const mode = (typeof window !== 'undefined' && document.documentElement.classList.contains('theme-light')) ? 'light' : 'dark';
-                    const colors = getContribColors(mode);
-                    return (
+                  {[0, 1, 2, 3, 4].map((level) => (
                       <Box
                         key={level}
                         sx={{
                           width: 10,
                           height: 10,
                           borderRadius: '2px',
-                          bgcolor: colors[level],
+                          bgcolor: contribColors[level],
                         }}
                       />
-                    );
-                  })}
+                  ))}
                   <Typography variant="caption" sx={{ fontSize: '0.625rem', color: 'text.secondary' }}>
                     More
                   </Typography>
@@ -367,13 +374,13 @@ export default function Github() {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1fr 1fr 1fr' },
-            gap: 2.5,
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' },
+            gap: { xs: 2, md: 2.5 },
           }}
         >
           {loading
             ? Array.from(new Array(6)).map((_, idx) => (
-                <Box key={idx}>
+                <Box key={idx} sx={{ minWidth: 0 }}>
                   <GlassCard sx={{ p: 3, height: 160, display: 'flex', flexDirection: 'column' }}>
                     <Skeleton variant="text" width="55%" height={20} sx={{ mb: 1 }} />
                     <Skeleton variant="text" width="85%" height={14} sx={{ mb: 0.5 }} />
@@ -386,13 +393,13 @@ export default function Github() {
                 </Box>
               ))
             : repos.slice(0, 6).map((repo, index) => (
-                <Box key={repo.name} sx={{ display: 'flex' }}>
+                <Box key={repo.name} sx={{ display: 'flex', minWidth: 0 }}>
                   <motion.div
                     initial={{ opacity: 0, y: 15 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: index * 0.05 }}
-                    style={{ width: '100%', display: 'flex' }}
+                    style={{ width: '100%', minWidth: 0, display: 'flex' }}
                   >
                     <GlassCard
                       sx={{
@@ -422,7 +429,7 @@ export default function Github() {
                             sx={{
                               fontWeight: 700,
                               fontSize: '0.85rem',
-                              fontFamily: '"JetBrains Mono", "Fira Code", monospace',
+                              fontFamily: 'var(--font-jetbrains-mono), monospace',
                               color: 'text.primary',
                               overflow: 'hidden',
                               textOverflow: 'ellipsis',

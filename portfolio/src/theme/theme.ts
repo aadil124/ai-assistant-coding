@@ -139,6 +139,30 @@ export const getDesignTokens = (mode: 'light' | 'dark'): ThemeOptions => ({
     borderRadius: 12,
   },
   components: {
+    MuiContainer: {
+      styleOverrides: {
+        root: {
+          paddingLeft: '16px',
+          paddingRight: '16px',
+          '@media (min-width: 600px)': {
+            paddingLeft: '24px',
+            paddingRight: '24px',
+          },
+          '@media (min-width: 1200px)': {
+            paddingLeft: '32px',
+            paddingRight: '32px',
+          },
+        },
+        maxWidthLg: {
+          '@media (min-width: 1280px)': {
+            maxWidth: '1260px',
+          },
+          '@media (min-width: 1536px)': {
+            maxWidth: '1360px',
+          },
+        },
+      },
+    },
     MuiButton: {
       variants: [
         {
